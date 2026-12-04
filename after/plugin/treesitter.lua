@@ -1,10 +1,8 @@
-require('nvim-treesitter').setup {
-  ensure_installed = { 'rust', 'java', 'c', 'c++' },
-  sync_install = false,
-  auto_install = true,
-	
-  highlight = {
-	enable = true,
+require('nvim-treesitter').install({ 'rust', 'java', 'c', 'cpp' })
 
-  }
-}
+vim.api.nvim_create_autocmd('FileType', {
+  pattern = { 'rust', 'java', 'c', 'cpp' },
+  callback = function() vim.treesitter.start() end,
+})
+
+require('treesitter-context').setup({ max_lines = 3 })
