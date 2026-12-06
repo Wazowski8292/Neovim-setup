@@ -27,4 +27,5 @@ return require('packer').startup(function(use)
   use { 'nvim-treesitter/nvim-treesitter', branch = 'main', run = 'TSUpdate'} 
   use 'neovim/nvim-lspconfig'
   use 'nvim-treesitter/nvim-treesitter-context'
+  use 'm4xshen/autoclose.nvim'
   end)
